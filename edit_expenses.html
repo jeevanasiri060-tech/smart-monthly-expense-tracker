@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Expense</title>
+</head>
+<body>
+
+<h2>Edit Expense</h2>
+<form method="POST">
+
+Category:
+<input type="text"
+       name="category"
+       value="{{ expense[2] }}">
+<br><br>
+
+Amount:
+<input type="number"
+       step="0.01"
+       name="amount"
+       value="{{ expense[3] }}">
+<br><br>
+
+Description:
+<input type="text"
+       name="description"
+       value="{{ expense[4] }}">
+<br><br>
+
+Date:
+<input type="date"
+       name="expense_date"
+       value="{{ expense[5] }}">
+<br><br>
+
+<button type="submit">
+    Update Expense
+</button>
+
+</form>
+
+<br>
+
+<a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

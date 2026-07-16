@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+
+<h2>Smart Expense Tracker Dashboard</h2>
+
+<a href="/logout">Logout</a>
+<hr>
+
+<h3>Dashboard Summary</h3>
+
+<table border="1" cellpadding="15">
+<tr>
+
+<td align="center">
+<h3>💰 Total Expense</h3>
+<h2>₹ {{ total }}</h2>
+</td>
+
+<td align="center">
+<h3>📝 Transactions</h3>
+<h2>{{ transactions }}</h2>
+</td>
+
+</tr>
+</table>
+
+<br>
+
+<h3>Add Expense</h3>
+
+<form action="/add" method="POST">
+
+    Category:
+    <input type="text" name="category" required>
+
+    Amount:
+    <input type="number" step="0.01" name="amount" required>
+
+    Description:
+    <input type="text" name="description">
+
+    Date:
+    <input type="date" name="expense_date" required>
+
+    <button type="submit">Add</button>
+
+</form>
+
+<h3>Expense List</h3>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Category</th>
+        <th>Amount</th>
+        <th>Description</th>
+        <th>Date</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for expense in expenses %}
+
+    <tr>
+        <td>{{ expense[0] }}</td>
+        <td>{{ expense[2] }}</td>
+        <td>{{ expense[3] }}</td>
+        <td>{{ expense[4] }}</td>
+        <td>{{ expense[5] }}</td>
+
+        <td>
+            <a href="/edit/{{ expense[0] }}">Edit</a>
+            |
+            <a href="/delete/{{ expense[0] }}"
+               onclick="return confirm('Delete this expense?')">
+                Delete
+            </a>
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

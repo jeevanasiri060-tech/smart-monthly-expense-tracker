@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+
+<h3>Registered Users</h3>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Username</th>
+    <th>Role</th>
+</tr>
+
+{% for user in users %}
+
+<tr>
+    <td>{{ user[0] }}</td>
+    <td>{{ user[1] }}</td>
+    <td>{{ user[2] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+<br>
+
+<a href="/logout">Logout</a>
+
+</body>
+</html>
